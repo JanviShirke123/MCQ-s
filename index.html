@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Mastery Pro | MCQ Practice</title>
+    <meta name="description" content="Premium MCQ practice hub for Management and Emerging Trends CT-2 exams.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+    <div class="glow-bg"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon-container">
+                    <svg class="logo-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span>EXAM<span>PRO</span></span>
+            </div>
+            <div class="header-actions">
+                <div class="subject-badge" id="active-subject-badge" style="display:none;">
+                    <span id="subject-name-display">MAN</span>
+                </div>
+                <button id="theme-toggle" class="icon-btn" title="Toggle theme">
+                    <svg class="moon-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <!-- ── SCREEN 1: Subject Selection ── -->
+            <section id="screen-home" class="screen active">
+                <div class="hero-content">
+                    <h1>Ready for your <span>CT-2 Exams?</span></h1>
+                    <p>Select your subject to start practicing your MCQs.</p>
+                </div>
+
+                <div class="subject-grid">
+                    <!-- MAN Card -->
+                    <div class="subject-card card-man">
+                        <div class="subject-icon">📊</div>
+                        <div class="subject-info">
+                            <h3>Management (MAN)</h3>
+                            <p>Unit Test – 2 Question Bank</p>
+                            <div id="man-stats" class="subject-stats">
+                                <span class="badge">No Questions Loaded</span>
+                            </div>
+                        </div>
+                        <div class="subject-footer">
+                            <button class="btn-primary select-subject" data-subject="man">Enter Practice</button>
+                            <div class="card-settings">
+                                <label class="setting-toggle">
+                                    <input type="checkbox" id="shuffle-man" checked>
+                                    <span>Shuffle</span>
+                                </label>
+                                <label class="setting-toggle">
+                                    <input type="checkbox" id="timer-man">
+                                    <span>30s Timer</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ETI Card -->
+                    <div class="subject-card card-eti">
+                        <div class="subject-icon">🚀</div>
+                        <div class="subject-info">
+                            <h3>Emerging Trends (ETI)</h3>
+                            <p>Unit Test – 2 MCQs</p>
+                            <div id="eti-stats" class="subject-stats">
+                                <span class="badge">No Questions Loaded</span>
+                            </div>
+                        </div>
+                        <div class="subject-footer">
+                            <button class="btn-primary select-subject" data-subject="eti">Enter Practice</button>
+                            <div class="card-settings">
+                                <label class="setting-toggle">
+                                    <input type="checkbox" id="shuffle-eti" checked>
+                                    <span>Shuffle</span>
+                                </label>
+                                <label class="setting-toggle">
+                                    <input type="checkbox" id="timer-eti">
+                                    <span>30s Timer</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── SCREEN 2: Upload ── -->
+            <section id="screen-upload" class="screen">
+                <div class="back-nav">
+                    <button class="btn-text go-home">← Change Subject</button>
+                </div>
+                <div class="upload-container">
+                    <div class="upload-header">
+                        <h2 id="upload-title">Upload Excel File</h2>
+                        <p id="upload-desc">Select your MCQ Excel file</p>
+                    </div>
+                    <div id="drop-zone" class="drop-zone card">
+                        <div class="drop-zone-content">
+                            <div class="upload-icon-pulse">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                            </div>
+                            <h3>Drag &amp; Drop Excel File</h3>
+                            <p>or <span class="highlight">browse computer</span></p>
+                            <span class="file-name-hint" id="hint-text">Waiting for file...</span>
+                            <input type="file" id="file-input" accept=".xlsx,.xls,.csv" hidden>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── SCREEN 3: Quiz ── -->
+            <section id="screen-quiz" class="screen">
+                <div class="quiz-top">
+                    <div class="quiz-progress-wrapper">
+                        <div class="progress-info">
+                            <span id="item-count">Question 1 of 10</span>
+                            <div class="quiz-pills">
+                                <span id="timer-display" class="timer-pill" style="display:none;">⏱ 30s</span>
+                                <span id="score-display" class="score-pill">Score: 0</span>
+                            </div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                        </div>
+                    </div>
+                    <div class="quiz-header-actions">
+                        <button class="btn-text" id="restart-quiz-btn">↺ Restart</button>
+                        <button class="btn-exit" id="exit-quiz">Exit</button>
+                    </div>
+                </div>
+
+                <div class="quiz-body">
+                    <div class="question-card card">
+                        <div class="question-header">
+                            <span class="q-number" id="q-index">Q1</span>
+                            <h2 id="question-text">Loading question...</h2>
+                        </div>
+                        <div class="options-container" id="options-list"></div>
+                    </div>
+                </div>
+
+                <div class="quiz-controls">
+                    <button id="prev-btn" class="btn-outline" disabled>Previous</button>
+                    <button id="next-btn" class="btn-primary" disabled>Next Question</button>
+                </div>
+            </section>
+
+            <!-- ── SCREEN 4: Results ── -->
+            <section id="screen-result" class="screen">
+                <div class="result-glass card">
+                    <div class="result-icon pulse">🎯</div>
+                    <h1>Practice Complete!</h1>
+                    <p>You completed the session for <span id="res-subject">Subject</span>.</p>
+
+                    <div class="score-circle">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                            <path id="score-path" class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                            <text x="18" y="20.35" class="percentage" id="res-percent">0%</text>
+                        </svg>
+                    </div>
+
+                    <div class="stats-summary">
+                        <div class="summ-item">
+                            <span class="summ-val" id="res-correct">0</span>
+                            <span class="summ-label">Correct</span>
+                        </div>
+                        <div class="summ-item">
+                            <span class="summ-val" id="res-wrong">0</span>
+                            <span class="summ-label">Wrong</span>
+                        </div>
+                        <div class="summ-item">
+                            <span class="summ-val" id="res-total">0</span>
+                            <span class="summ-label">Total</span>
+                        </div>
+                    </div>
+
+                    <div class="result-buttons">
+                        <button class="btn-primary" id="retry-btn">↺ Restart</button>
+                        <button class="btn-outline" id="review-btn">🔍 Review Answers</button>
+                        <button class="btn-outline go-home">🏠 Home</button>
+                    </div>
+
+                    <div id="review-section" style="display:none;">
+                        <h3 class="review-title">Detailed Review</h3>
+                        <div id="review-list"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
